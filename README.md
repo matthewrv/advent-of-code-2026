@@ -13,5 +13,5 @@ uv venv && source .venv/bin/activate && uv pip install advent-of-code-data
 ## Init new day puzzle template
 
 ```sh
-copier copy template ./
+copier copy template ./  && uv pip install -U advent-of-code-data
 ```

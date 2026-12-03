@@ -16,5 +16,11 @@ def part_2(input: str):
 
 if __name__ == "__main__":
     puzzle = get_puzzle(year={{year}}, day={{day}})
+    part_1_examples_count = -1
+    for idx, ex in enumerate(puzzle.examples[:part_1_examples_count], 1):
+        print("Ex", idx, "result", part_1(ex.input_data))
     print("Solution part 1:", part_1(input=puzzle.input_data))
+
+    # for idx, ex in enumerate(puzzle.examples[part_1_examples_count:], part_1_examples_count + 1):
+    #     print("Ex", idx, "result", part_2(ex.input_data))
     # print("Solution part 2:", part_2(input=puzzle.input_data))
