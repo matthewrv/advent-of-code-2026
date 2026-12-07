@@ -11,8 +11,8 @@ from aocd.get import get_puzzle
 def parse_links(input: str) -> defaultdict[str, set[str]]:
     links = defaultdict(set)
     for line in input.splitlines():
-        pole, connected_poles = line.split("-")
-        connected_poles = connected_poles.split(",")
+        pole, connected_poles = line.split('-')
+        connected_poles = connected_poles.split(',')
         for connected_pole in connected_poles:
             links[pole].add(connected_pole)
             links[connected_pole].add(pole)
@@ -54,31 +54,31 @@ class Vector:
     x: int
     y: int
 
-    def __add__(self, other: "Vector") -> "Vector":
+    def __add__(self, other: 'Vector') -> 'Vector':
         return Vector(self.x + other.x, self.y + other.y)
 
-    def __sub__(self, other: "Vector") -> "Vector":
+    def __sub__(self, other: 'Vector') -> 'Vector':
         return Vector(self.x - other.x, self.y - other.y)
 
     def __iter__(self):
         yield self.x
         yield self.y
 
-    def __mul__(self, other: "Vector") -> int:
+    def __mul__(self, other: 'Vector') -> float:
         return self.x * other.x + self.y * other.y
 
     @property
     def length(self) -> float:
         return sqrt(self * self)
 
-    def rotate(self, angle: float) -> Vector:
+    def rotate(self, angle: float) -> 'Vector':
         return Vector(self.x * cos(angle) - self.y * sin(angle), self.x * sin(angle) + self.y * cos(angle))
 
 
 ZeroVector = Vector(0, 0)
 
 
-def part_2(input: str):
+def part_2(input: str, target_coords: dict[str, Vector], is_example: bool = False):
     links = parse_links(input)
     corners = set[str]()
     edges = set[str]()
@@ -133,41 +133,58 @@ def part_2(input: str):
                 x2, y2 = coordinates[filled_neigbours[1]]
                 pole_coords = (max(x1, x2), max(y1, y2))
 
-            assert pole_coords, "Missed some branch"
+            assert pole_coords, 'Missed some branch'
             coordinates[pole] = Vector(*pole_coords)
 
         round = {c for p in round for c in links[p]} - coordinates.keys()
 
-    # target coords for example data
-    # target_coords = {"1": Vector(11, 20), "2": Vector(10, 22), "3": Vector(12, 20)}
+    shift = target_coords['1']
 
-    # target_coords for input
-    target_coords = {"1": Vector(47, 30), "2": Vector(29, 59), "3": Vector(56, 35)}
-
-    shift = target_coords["1"]
-
-    vector_source = coordinates["2"] - coordinates["1"]
-    vector_target = target_coords["2"] - target_coords["1"]
+    vector_source = coordinates['2'] - coordinates['1']
+    vector_target = target_coords['2'] - target_coords['1']
     rotation_angle = -acos(vector_source * vector_target / vector_source.length / vector_target.length)
 
-    result = (coordinates["1"] - coordinates["1"]).rotate(rotation_angle) + shift
-    print(result, result == target_coords["1"])
-    result = (coordinates["2"] - coordinates["1"]).rotate(rotation_angle) + shift
-    print(result, result == target_coords["2"])
-    result = (coordinates["3"] - coordinates["1"]).rotate(rotation_angle) + shift
-    print(result, result == target_coords["3"])
-    result = (coordinates["2026"] - coordinates["1"]).rotate(rotation_angle) + shift
+    result = (coordinates['1'] - coordinates['1']).rotate(rotation_angle) + shift
+    print(result, result == target_coords['1'])
+    result = (coordinates['2'] - coordinates['1']).rotate(rotation_angle) + shift
+    print(result, result == target_coords['2'])
+    result = (coordinates['3'] - coordinates['1']).rotate(rotation_angle) + shift
+    print(result, result == target_coords['3'])
+
+    if not is_example:
+        result = (coordinates['2026'] - coordinates['1']).rotate(rotation_angle) + shift
 
     return result
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     puzzle = get_puzzle(year=2026, day=6)
     example_grid = puzzle.examples[0].input_data
-    # print("Ex result", part_1(example_grid))
-    # print("Solution part 1:", part_1(input=puzzle.input_data))
+    print('Ex result', part_1(example_grid))
+    print('Solution part 1:', part_1(input=puzzle.input_data))
 
-    print("---")
+    print('---')
 
-    # print("Ex result", part_2(example_grid))
-    print("Solution part 2:", part_2(input=puzzle.input_data))
+    print(
+        'Ex result',
+        part_2(
+            input=example_grid,
+            target_coords={
+                '1': Vector(11, 20),
+                '2': Vector(10, 22),
+                '3': Vector(12, 20),
+            },
+            is_example=True,
+        ),
+    )
+    print(
+        'Solution part 2:',
+        part_2(
+            input=puzzle.input_data,
+            target_coords={
+                '1': Vector(47, 30),
+                '2': Vector(29, 59),
+                '3': Vector(56, 35),
+            },
+        ),
+    )

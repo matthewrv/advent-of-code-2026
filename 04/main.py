@@ -10,10 +10,10 @@ def find_barcode_instructions(barcode: str) -> str:
     i = 0
     j = 0
     while i < len(barcode):
-        if barcode[i] == instructions[j] or barcode[i] == "?":
+        if barcode[i] == instructions[j] or barcode[i] == '?':
             i += 1
             j = (j + 1) % pattern_len
-        elif instructions[j] == "?":
+        elif instructions[j] == '?':
             instructions = instructions[:j] + barcode[i] + instructions[j + 1 :]
             i += 1
             j = (j + 1) % pattern_len
@@ -37,7 +37,7 @@ def part_1(input: str):
 
 
 def part_2(input: str):
-    barcode = "".join(input.splitlines())
+    barcode = ''.join(input.splitlines())
     instructions = find_barcode_instructions(barcode)
     return len(instructions)
 
@@ -65,11 +65,11 @@ b?g??
 ?r??v?r
 """
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     puzzle = get_puzzle(year=2026, day=4)
     part_1_examples_count = -1
-    print("Ex result", part_1(EXAMPLE))
-    print("Solution part 1:", part_1(input=puzzle.input_data))
+    print('Ex result', part_1(EXAMPLE))
+    print('Solution part 1:', part_1(input=puzzle.input_data))
 
-    print("Ex result", part_2(EXAMPLE_PART_2))
-    print("Solution part 2:", part_2(input=puzzle.input_data))
+    print('Ex result', part_2(EXAMPLE_PART_2))
+    print('Solution part 2:', part_2(input=puzzle.input_data))

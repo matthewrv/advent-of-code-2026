@@ -19,7 +19,7 @@ def part_1(input: str):
             min_item = min(result, key=lambda x: x[1])
 
     print(result)
-    return eval("*".join(item[0] for item in result))
+    return eval('*'.join(item[0] for item in result))
 
 
 def part_2(input: str):
@@ -35,11 +35,11 @@ def part_2(input: str):
             max_item = max(result, key=lambda x: x[1])
 
     print(result)
-    return eval("*".join(item[0] for item in result))
+    return eval('*'.join(item[0] for item in result))
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     puzzle = get_puzzle(year=2026, day=1)
 
-    print("Solution part 1:", part_1(input=puzzle.input_data))
-    print("Solution part 2:", part_2(input=puzzle.input_data))
+    print('Solution part 1:', part_1(input=puzzle.input_data))
+    print('Solution part 2:', part_2(input=puzzle.input_data))

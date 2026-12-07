@@ -5,7 +5,7 @@ from collections import Counter
 
 from aocd.get import get_puzzle
 
-ORDER = {char: index for index, char in enumerate("roygbv")}
+ORDER = {char: index for index, char in enumerate('roygbv')}
 
 
 def get_distance(target: str, source: str) -> int:
@@ -21,7 +21,7 @@ def get_distance(target: str, source: str) -> int:
 
 def part_1(input: str):
     total_distance = 0
-    prev = "r"
+    prev = 'r'
     for i in input:
         total_distance += get_distance(target=i, source=prev)
         prev = i
@@ -32,7 +32,7 @@ def part_1(input: str):
 def part_2(input: str):
     counter = Counter(input)
     result = 0
-    prev = "r"
+    prev = 'r'
     # rearranged = ""
     while counter:
         max_distance = 0
@@ -52,13 +52,13 @@ def part_2(input: str):
     return result
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     puzzle = get_puzzle(year=2026, day=2)
-    print("Example:", part_1("roygbv"))
-    print("Example:", part_1("vbgyor"))
-    print("Example:", part_1("vvvvvv"))
-    print("Solution part 1:", part_1(input=puzzle.input_data))
-    print("Example:", part_2("vrvbvg"))
-    print("Example:", part_2("groovyyoyo"))
-    print("Example:", part_2("roygbvroygbvroygbv"))
-    print("Solution part 2:", part_2(input=puzzle.input_data))
+    print('Example:', part_1('roygbv'))
+    print('Example:', part_1('vbgyor'))
+    print('Example:', part_1('vvvvvv'))
+    print('Solution part 1:', part_1(input=puzzle.input_data))
+    print('Example:', part_2('vrvbvg'))
+    print('Example:', part_2('groovyyoyo'))
+    print('Example:', part_2('roygbvroygbvroygbv'))
+    print('Solution part 2:', part_2(input=puzzle.input_data))

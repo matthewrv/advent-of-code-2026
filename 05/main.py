@@ -28,17 +28,17 @@ def replace_digits(source: str, target: str, input: int) -> int:
 def parse_commands(input: str) -> list[Callable[[int], int]]:
     commands = []
     for command_str in input.split():
-        command_str = command_str.strip("[]")
-        if "*" in command_str:
+        command_str = command_str.strip('[]')
+        if '*' in command_str:
             commands.append(partial(mult, int(command_str[1:])))
-        elif "/" in command_str:
+        elif '/' in command_str:
             commands.append(partial(div, int(command_str[1:])))
-        elif "->" in command_str:
-            source, target = command_str.split("->")
+        elif '->' in command_str:
+            source, target = command_str.split('->')
             commands.append(partial(replace_digits, source, target))
-        elif command_str == "oct":
+        elif command_str == 'oct':
             commands.append(lambda x: int(oct(x)[2:]))
-        elif command_str == "bksp":
+        elif command_str == 'bksp':
             commands.append(lambda x: x // 10)
         else:
             commands.append(partial(append, int(command_str)))
@@ -78,11 +78,11 @@ def part_2(input: str):
     return result
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     puzzle = get_puzzle(year=2026, day=5)
     part_1_examples_count = -1
-    print("Ex result", part_1(input="[9] [*9] [/2] [1->9] [oct] [bksp]"))
-    print("Solution part 1:", part_1(input=puzzle.input_data))
+    print('Ex result', part_1(input='[9] [*9] [/2] [1->9] [oct] [bksp]'))
+    print('Solution part 1:', part_1(input=puzzle.input_data))
 
-    print("Ex result", part_2(input="[9] [*9] [/2] [1->9] [oct] [bksp]"))
-    print("Solution part 2:", part_2(input=puzzle.input_data))
+    print('Ex result', part_2(input='[9] [*9] [/2] [1->9] [oct] [bksp]'))
+    print('Solution part 2:', part_2(input=puzzle.input_data))
